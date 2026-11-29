@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sam &amp; Lillian · September 2027</title>
+  <meta name="description" content="Sam LeFebre and Lillian Jordan are getting married in September 2027.">
+
+  <!-- Fonts: a serif for headings, a clean sans-serif for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a href="#top" class="nav-brand">S &amp; L</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#details">Details</a></li>
+        <li><a href="#travel">Travel</a></li>
+        <li><a href="#registry">Registry</a></li>
+        <li><a href="#rsvp">RSVP</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ 1. HERO ============ -->
+    <!-- To add a photo: save it as images/hero.webp, then uncomment the
+         --hero-image line for .hero in styles.css. -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Together with their families</p>
+        <h1 class="hero-names">Sam <span class="amp">&amp;</span> Lillian</h1>
+        <p class="hero-date">September <!-- TODO: exact date --> 2027</p>
+        <p class="hero-location">TODO: Venue · City, State</p>
+        <a href="#details" class="button">Wedding Details</a>
+      </div>
+    </section>
+
+    <!-- ============ 2. OUR STORY + GALLERY ============ -->
+    <section id="story" class="section">
+      <div class="container narrow">
+        <h2 class="section-title">Our Story</h2>
+        <!-- TODO: write your story -->
+        <p>TODO: How we met. A few sentences about where and when Sam and Lillian first crossed paths.</p>
+        <p>TODO: The proposal. Where it happened and how it went.</p>
+      </div>
+
+      <!-- Gallery: replace each placeholder div with
+           <img src="images/photo-1.webp" alt="Describe the photo" loading="lazy"> -->
+      <div class="container">
+        <div class="gallery">
+          <div class="photo-placeholder">Photo</div>
+          <div class="photo-placeholder">Photo</div>
+          <div class="photo-placeholder">Photo</div>
+          <div class="photo-placeholder">Photo</div>
+          <div class="photo-placeholder">Photo</div>
+          <div class="photo-placeholder">Photo</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. EVENT DETAILS / SCHEDULE ============ -->
+    <section id="details" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">The Details</h2>
+        <p class="section-intro">TODO: Day, Month DD, 2027 · Venue name, address</p>
+
+        <ol class="schedule">
+          <li class="schedule-item">
+            <p class="schedule-time">TODO: 4:00 PM</p>
+            <h3>Ceremony</h3>
+            <p>TODO: Location within the venue.</p>
+          </li>
+          <li class="schedule-item">
+            <p class="schedule-time">TODO: 5:00 PM</p>
+            <h3>Cocktail Hour</h3>
+            <p>TODO: Drinks and appetizers.</p>
+          </li>
+          <li class="schedule-item">
+            <p class="schedule-time">TODO: 6:30 PM</p>
+            <h3>Dinner &amp; Dancing</h3>
+            <p>TODO: Reception details.</p>
+          </li>
+        </ol>
+
+        <p class="note">Dress code: TODO</p>
+      </div>
+    </section>
+
+    <!-- ============ 4. TRAVEL & ACCOMMODATIONS ============ -->
+    <section id="travel" class="section">
+      <div class="container">
+        <h2 class="section-title">Travel &amp; Stay</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Getting There</h3>
+            <p>TODO: Nearest airport(s) and roughly how far they are from the venue.</p>
+          </article>
+          <article class="card">
+            <h3>Where to Stay</h3>
+            <p>TODO: Hotel name, room block details, and booking deadline.</p>
+            <!-- <a href="TODO" class="text-link" target="_blank" rel="noopener">Book the room block →</a> -->
+          </article>
+          <article class="card">
+            <h3>Parking &amp; Transport</h3>
+            <p>TODO: Parking at the venue, shuttles, or rideshare notes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. REGISTRY ============ -->
+    <section id="registry" class="section section-alt">
+      <div class="container narrow center">
+        <h2 class="section-title">Registry</h2>
+        <p>Your presence is the greatest gift. If you'd like to give something more, we're registered at:</p>
+        <div class="button-row">
+          <!-- TODO: replace href with your real registry link(s) -->
+          <a href="#" class="button button-outline" target="_blank" rel="noopener">TODO: Registry</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. RSVP ============ -->
+    <!-- Which panel shows is controlled by RSVP_OPEN at the top of script.js. -->
+    <section id="rsvp" class="section">
+      <div class="container narrow center">
+        <h2 class="section-title">RSVP</h2>
+
+        <div id="rsvp-coming-soon">
+          <p>Formal invitations are on their way. Once you've received yours, you'll be able to RSVP right here.</p>
+          <p class="note">Check back soon!</p>
+        </div>
+
+        <div id="rsvp-open" hidden>
+          <p>Kindly reply by TODO: RSVP deadline.</p>
+          <!-- The RSVP form gets built in the next phase (Apps Script backend). -->
+          <p class="note">RSVP form coming soon.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. FAQ ============ -->
+    <!-- <details> elements open and close on tap with no JavaScript needed. -->
+    <section id="faq" class="section section-alt">
+      <div class="container narrow">
+        <h2 class="section-title">FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>Can I bring a plus-one?</summary>
+            <p>TODO: Your invitation will list the number of seats reserved for your party.</p>
+          </details>
+          <details>
+            <summary>Are kids welcome?</summary>
+            <p>TODO</p>
+          </details>
+          <details>
+            <summary>Is the venue indoors or outdoors?</summary>
+            <p>TODO</p>
+          </details>
+          <details>
+            <summary>What should I wear?</summary>
+            <p>TODO</p>
+          </details>
+          <details>
+            <summary>Who do I contact with questions?</summary>
+            <p>TODO: A contact email (consider a dedicated address rather than a personal one, since this site is public).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-names">Sam &amp; Lillian</p>
+    <p>September 2027</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

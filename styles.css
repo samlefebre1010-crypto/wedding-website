@@ -16,6 +16,7 @@
   --color-white: #ffffff;
 
   --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", "Cormorant Garamond", cursive; /* "Let's LeFebre!" */
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
 
   --max-width: 1080px;
@@ -265,10 +266,13 @@ img {
 
 /* ---------- 1. Hero ---------- */
 .hero {
-  /* To use a photo, uncomment the next line (and keep the gradient so text stays readable):
+  /* To use a photo, uncomment the next line (the tint keeps the text readable):
   --hero-image: url("images/hero.webp"); */
-  min-height: calc(100vh - var(--header-height));
-  min-height: calc(100svh - var(--header-height));
+  /* Banner + photo carousel together fill the first screen
+     (276px = carousel height + its padding) */
+  --carousel-space: 276px;
+  min-height: max(420px, calc(100vh - var(--header-height) - var(--carousel-space)));
+  min-height: max(420px, calc(100svh - var(--header-height) - var(--carousel-space)));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -283,9 +287,12 @@ img {
 }
 
 .hero-names {
-  font-size: 3.5rem;
+  font-family: var(--font-script);
+  font-size: 3.25rem;
   font-weight: 400;
-  margin-bottom: 1rem;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
 }
 
 .hero-names .amp {
@@ -314,19 +321,56 @@ img {
   color: var(--color-text);
 }
 
-/* ---------- 2. Gallery ---------- */
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.5rem;
-  margin-top: 2.5rem;
+/* ---------- Photo carousel (merry-go-round) ---------- */
+.carousel {
+  overflow: hidden;
+  padding: 0.5rem 0;
 }
 
-.gallery img,
-.photo-placeholder {
-  width: 100%;
-  aspect-ratio: 4 / 5;
+/* The track holds the photos twice; sliding it left by exactly half
+   lands on the copy, so the loop never shows a seam. */
+.carousel-track {
+  display: flex;
+  width: max-content;
+  animation: carousel-scroll var(--carousel-duration, 40s) linear infinite;
+}
+
+/* Pause when someone hovers (desktop) to look at a photo */
+.carousel:hover .carousel-track {
+  animation-play-state: paused;
+}
+
+.carousel-track > * {
+  flex: none;
+  height: 260px;
+  margin-right: 0.5rem; /* margin, not gap, so both halves are exactly equal */
+}
+
+.carousel-track img {
+  width: auto;
   object-fit: cover;
+}
+
+.carousel-track .photo-placeholder {
+  width: 208px;
+}
+
+@keyframes carousel-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* People who've asked their phone/computer to reduce motion get a
+   strip they can swipe instead of an auto-moving one */
+@media (prefers-reduced-motion: reduce) {
+  .carousel {
+    overflow-x: auto;
+  }
+
+  .carousel-track {
+    animation: none;
+  }
 }
 
 .photo-placeholder {
@@ -348,9 +392,8 @@ img {
 }
 
 .signoff span {
-  font-family: var(--font-heading);
-  font-size: 1.75rem;
-  font-style: italic;
+  font-family: var(--font-script);
+  font-size: 2.25rem;
 }
 
 /* ---------- Venue block ---------- */
@@ -469,8 +512,8 @@ img {
 }
 
 .footer-names {
-  font-family: var(--font-heading);
-  font-size: 1.75rem;
+  font-family: var(--font-script);
+  font-size: 2.25rem;
   color: var(--color-text);
   margin-bottom: 0.25rem;
 }
@@ -487,17 +530,24 @@ img {
     font-size: 3rem;
   }
 
+  .hero {
+    --carousel-space: 396px;
+  }
+
   .hero-names {
-    font-size: 5.5rem;
+    font-size: 7rem;
   }
 
   .hero-date {
     font-size: 2rem;
   }
 
-  .gallery {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
+  .carousel-track > * {
+    height: 380px;
+  }
+
+  .carousel-track .photo-placeholder {
+    width: 304px;
   }
 
   .cards {

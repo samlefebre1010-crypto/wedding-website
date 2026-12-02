@@ -31,6 +31,21 @@ navLinks.querySelectorAll("a").forEach((link) => {
 });
 
 
+// ---------- Photo carousel: copy the photos so the loop is seamless ----------
+const carouselTrack = document.querySelector(".carousel-track");
+const carouselItems = Array.from(carouselTrack.children);
+
+carouselItems.forEach((item) => {
+  const copy = item.cloneNode(true);
+  copy.setAttribute("aria-hidden", "true"); // screen readers skip the copies
+  if (copy.tagName === "IMG") copy.alt = "";
+  carouselTrack.appendChild(copy);
+});
+
+// About 5 seconds per photo, so adding photos doesn't speed it up
+carouselTrack.style.setProperty("--carousel-duration", carouselItems.length * 5 + "s");
+
+
 // ---------- RSVP: show "coming soon" or the form ----------
 document.getElementById("rsvp-coming-soon").hidden = RSVP_OPEN;
 document.getElementById("rsvp-open").hidden = !RSVP_OPEN;

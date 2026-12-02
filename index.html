@@ -9,7 +9,7 @@
   <!-- Fonts: a serif for headings, a clean sans-serif for body text -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -37,8 +37,8 @@
   <main id="top">
 
     <!-- ============ HERO ============ -->
-    <!-- To add a photo: save it as images/hero.webp, then uncomment the
-         --hero-image line for .hero in styles.css. -->
+    <!-- To add a background photo: save it as images/hero.webp, then uncomment
+         the --hero-image line for .hero in styles.css. -->
     <section class="hero">
       <div class="hero-inner">
         <p class="eyebrow">Sam &amp; Lillian</p>
@@ -46,6 +46,22 @@
         <p class="hero-date">September 26, 2027</p>
         <p class="hero-location">Lake Norman, North Carolina</p>
         <a href="#weekend" class="button">Wedding Details</a>
+      </div>
+    </section>
+
+    <!-- ============ PHOTO CAROUSEL (merry-go-round) ============ -->
+    <!-- Photos slide past in a continuous loop. List each photo once;
+         script.js makes the copy that keeps the loop seamless.
+         Replace each placeholder with:
+         <img src="images/photo-1.webp" alt="Describe the photo"> -->
+    <section class="carousel" aria-label="Photos of Sam and Lillian">
+      <div class="carousel-track">
+        <div class="photo-placeholder">Photo 1</div>
+        <div class="photo-placeholder">Photo 2</div>
+        <div class="photo-placeholder">Photo 3</div>
+        <div class="photo-placeholder">Photo 4</div>
+        <div class="photo-placeholder">Photo 5</div>
+        <div class="photo-placeholder">Photo 6</div>
       </div>
     </section>
 
@@ -73,19 +89,6 @@
         <p>The next morning, Sam asked Lillian to dinner at the taco place she wouldn't stop talking about. To this day, we still debate which date was our first official date!</p>
 
         <p class="signoff">Love,<br><span>The LeFebres</span></p>
-      </div>
-
-      <!-- Gallery: replace each placeholder div with
-           <img src="images/photo-1.webp" alt="Describe the photo" loading="lazy"> -->
-      <div class="container">
-        <div class="gallery">
-          <div class="photo-placeholder">Photo</div>
-          <div class="photo-placeholder">Photo</div>
-          <div class="photo-placeholder">Photo</div>
-          <div class="photo-placeholder">Photo</div>
-          <div class="photo-placeholder">Photo</div>
-          <div class="photo-placeholder">Photo</div>
-        </div>
       </div>
     </section>
 

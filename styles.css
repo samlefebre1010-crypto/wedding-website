@@ -16,7 +16,7 @@
   --color-white: #ffffff;
 
   --font-heading: "Cormorant Garamond", Georgia, serif;
-  --font-script: "Great Vibes", "Cormorant Garamond", cursive; /* "Let's LeFebre!" */
+  --font-script: "Monsieur La Doulaise", "Cormorant Garamond", cursive; /* "Let's LeFebre!" */
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
 
   --max-width: 1080px;
@@ -266,8 +266,8 @@ img {
 
 /* ---------- 1. Hero ---------- */
 .hero {
-  /* To use a photo, uncomment the next line (the tint keeps the text readable):
-  --hero-image: url("images/hero.webp"); */
+  /* Watercolor of the venue (text cropped off). The tint keeps the text readable. */
+  --hero-image: url("images/hero.webp");
   /* Banner + photo carousel together fill the first screen
      (276px = carousel height + its padding) */
   --carousel-space: 276px;
@@ -278,21 +278,31 @@ img {
   justify-content: center;
   text-align: center;
   padding: 3rem 1.25rem;
-  color: var(--color-white);
+  color: var(--color-text);
+  /* Soft ivory wash, strongest in the middle behind the text, so the
+     watercolor shows around the edges and the dark text stays readable */
   background:
-    linear-gradient(rgba(40, 45, 38, 0.45), rgba(40, 45, 38, 0.55)),
-    var(--hero-image, linear-gradient(135deg, #8a9b88, #6b7f6a 50%, #4f5f4e));
+    radial-gradient(ellipse at center, rgba(250, 247, 242, 0.55) 0%, rgba(250, 247, 242, 0.3) 50%, rgba(250, 247, 242, 0) 100%),
+    var(--hero-image, linear-gradient(135deg, #e9eee6, #dfe7dc));
   background-size: cover;
   background-position: center;
 }
 
 .hero-names {
   font-family: var(--font-script);
-  font-size: 3.25rem;
+  font-size: 3.6rem;
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.3;
   margin-bottom: 1.25rem;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 0 12px rgba(250, 247, 242, 1), 0 0 24px rgba(250, 247, 242, 0.8);
+}
+
+/* soft ivory glow behind the smaller text so it reads over the painting */
+.hero .eyebrow,
+.hero-date,
+.hero-location {
+  font-weight: 400;
+  text-shadow: 0 0 8px rgba(250, 247, 242, 1), 0 0 16px rgba(250, 247, 242, 0.9);
 }
 
 .hero-names .amp {
@@ -312,13 +322,14 @@ img {
 }
 
 .hero .button {
-  background: transparent;
-  border-color: var(--color-white);
+  background: rgba(250, 247, 242, 0.6);
+  color: var(--color-text);
+  border-color: var(--color-text);
 }
 
 .hero .button:hover {
-  background: var(--color-white);
-  color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-white);
 }
 
 /* ---------- Photo carousel (merry-go-round) ---------- */
@@ -535,7 +546,7 @@ img {
   }
 
   .hero-names {
-    font-size: 7rem;
+    font-size: 8rem;
   }
 
   .hero-date {

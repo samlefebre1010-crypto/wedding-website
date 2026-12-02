@@ -1,5 +1,5 @@
 // =========================================================
-// Sam & Lillian wedding site
+// Lillian & Sam wedding site
 // =========================================================
 
 // ---------- Settings: the only lines you should need to edit ----------

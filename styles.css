@@ -341,6 +341,45 @@ img {
   letter-spacing: 0.15em;
 }
 
+/* ---------- Our story ---------- */
+.signoff {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.signoff span {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-style: italic;
+}
+
+/* ---------- Venue block ---------- */
+.venue {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.venue p {
+  margin-bottom: 0.25rem;
+}
+
+.venue-date {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.8rem;
+  color: var(--color-accent);
+}
+
+.venue-name {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+}
+
+.venue .text-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
 /* ---------- 3. Schedule ---------- */
 .schedule {
   list-style: none;
@@ -464,7 +503,12 @@ img {
   .cards {
     grid-template-columns: repeat(3, 1fr);
   }
+}
 
+/* =========================================================
+   Wide screens (1000px+): menu links fit on one line
+   ========================================================= */
+@media (min-width: 1000px) {
   /* Show the nav links inline and hide the hamburger */
   .nav-toggle {
     display: none;
@@ -480,7 +524,8 @@ img {
   }
 
   .nav-links a {
-    padding: 0.5rem 0.75rem;
-    font-size: 0.75rem;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
   }
 }

@@ -35,12 +35,16 @@ navLinks.querySelectorAll("a").forEach((link) => {
 const carouselTrack = document.querySelector(".carousel-track");
 const carouselItems = Array.from(carouselTrack.children);
 
-carouselItems.forEach((item) => {
-  const copy = item.cloneNode(true);
-  copy.setAttribute("aria-hidden", "true"); // screen readers skip the copies
-  if (copy.tagName === "IMG") copy.alt = "";
-  carouselTrack.appendChild(copy);
-});
+// Two extra copies (three sets in all) so even wide screens never see a gap.
+// The animation in styles.css slides exactly one set's width, then repeats.
+for (let i = 0; i < 2; i++) {
+  carouselItems.forEach((item) => {
+    const copy = item.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true"); // screen readers skip the copies
+    if (copy.tagName === "IMG") copy.alt = "";
+    carouselTrack.appendChild(copy);
+  });
+}
 
 // About 5 seconds per photo, so adding photos doesn't speed it up
 carouselTrack.style.setProperty("--carousel-duration", carouselItems.length * 5 + "s");

@@ -338,8 +338,8 @@ img {
   padding: 0.5rem 0;
 }
 
-/* The track holds the photos twice; sliding it left by exactly half
-   lands on the copy, so the loop never shows a seam. */
+/* The track holds the photos three times; sliding it left by exactly
+   one third lands on the next copy, so the loop never shows a seam. */
 .carousel-track {
   display: flex;
   width: max-content;
@@ -368,7 +368,7 @@ img {
 
 @keyframes carousel-scroll {
   to {
-    transform: translateX(-50%);
+    transform: translateX(calc(-100% / 3));
   }
 }
 

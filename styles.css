@@ -8,7 +8,7 @@
 :root {
   --color-bg: #faf7f2;          /* warm ivory page background */
   --color-bg-alt: #f1ece3;      /* slightly darker band for alternating sections */
-  --color-text: #3b3a36;        /* soft charcoal body text */
+  --color-text: #000000;        /* black body text */
   --color-muted: #7a766d;       /* secondary text */
   --color-accent: #6b7f6a;      /* sage green: buttons, links, details */
   --color-accent-dark: #556654;
@@ -41,7 +41,7 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
-  font-weight: 300;
+  font-weight: 400; /* regular, not light, so text reads as true black */
   font-size: 1rem;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;

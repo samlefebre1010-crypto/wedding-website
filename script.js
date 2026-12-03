@@ -52,6 +52,32 @@ const SECONDS_PER_PHOTO = 10;
 carouselTrack.style.setProperty("--carousel-duration", carouselItems.length * SECONDS_PER_PHOTO + "s");
 
 
+// ---------- Things to Do tabs (Eat & Drink / See & Do / Golf) ----------
+const tabs = Array.from(document.querySelectorAll('.tabs [role="tab"]'));
+
+function selectTab(selected) {
+  tabs.forEach((tab) => {
+    const isSelected = tab === selected;
+    tab.setAttribute("aria-selected", isSelected);
+    tab.tabIndex = isSelected ? 0 : -1;
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !isSelected;
+  });
+}
+
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => selectTab(tab));
+  // Left/right arrow keys move between tabs (keyboard users)
+  tab.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const next = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+    selectTab(next);
+    next.focus();
+  });
+});
+
+if (tabs.length) selectTab(tabs[0]);
+
+
 // ---------- RSVP: show "coming soon" or the form ----------
 document.getElementById("rsvp-coming-soon").hidden = RSVP_OPEN;
 document.getElementById("rsvp-open").hidden = !RSVP_OPEN;

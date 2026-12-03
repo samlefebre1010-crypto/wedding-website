@@ -160,26 +160,96 @@
     </section>
 
     <!-- ============ THINGS TO DO ============ -->
-    <!-- TODO: these are starter ideas for the Lake Norman area. Swap in your own
-         favorites (restaurants, coffee, bars) and add links if you like. -->
+    <!-- Lillian & Sam's recommendations around Lake Norman, in three tabs.
+         script.js shows one tab panel at a time (all show if JavaScript is off).
+         To add a spot: add an <li> to the right list. -->
     <section id="things-to-do" class="section section-alt">
       <div class="container">
         <h2 class="section-title">Things to Do</h2>
-        <p class="section-intro">Making a weekend of it? Here are a few favorites around Lake Norman.</p>
-        <div class="cards">
-          <article class="card">
-            <h3>On the Lake</h3>
-            <p>Rent a boat or paddleboard and spend an afternoon on the water, or hike and swim at Lake Norman State Park.</p>
-          </article>
-          <article class="card">
-            <h3>Davidson &amp; Mooresville</h3>
-            <p>Stroll Main Street in the college town of Davidson, or check out the NASCAR race shops in Mooresville, "Race City USA."</p>
-          </article>
-          <article class="card">
-            <h3>Charlotte</h3>
-            <p>Uptown Charlotte is about 30 minutes south, with plenty of restaurants, breweries, and sights.</p>
-          </article>
+        <p class="section-intro">Making a weekend of it? Here are some of our favorite spots around Lake Norman.</p>
+
+        <div class="tabs" role="tablist" aria-label="Things to do">
+          <button class="tab" type="button" role="tab" id="tab-eat" aria-controls="panel-eat" aria-selected="true">Eat &amp; Drink</button>
+          <button class="tab" type="button" role="tab" id="tab-do" aria-controls="panel-do" aria-selected="false">See &amp; Do</button>
+          <button class="tab" type="button" role="tab" id="tab-golf" aria-controls="panel-golf" aria-selected="false">Golf</button>
         </div>
+
+        <!-- ---- Eat & Drink ---- -->
+        <div class="card tab-panel" id="panel-eat" role="tabpanel" aria-labelledby="tab-eat">
+          <div class="todo-groups">
+            <div class="todo-group">
+              <p class="list-label">On the water</p>
+              <ul class="todo-list">
+                <li>Hello, Sailor</li>
+                <li>The Blue Parrot Grill</li>
+                <li>The Landing Restaurant <span class="todo-note">(where <em>Homeland</em> was filmed!)</span></li>
+                <li>North Harbor Club</li>
+                <li>Lake Norman Wine Cottage <span class="todo-note">(next to North Harbor Club)</span></li>
+                <li>Eddie's on Lake Norman</li>
+                <li>Vitale Lakeside</li>
+              </ul>
+            </div>
+            <div class="todo-group">
+              <p class="list-label">Mooresville</p>
+              <ul class="todo-list">
+                <li>Alino's Pizza</li>
+                <li>Barcelona Burger</li>
+                <li>Epic Chop House</li>
+              </ul>
+              <p class="list-label">Davidson</p>
+              <ul class="todo-list">
+                <li>The Soda Shop <span class="todo-note">(local diner)</span></li>
+                <li>Kindred <span class="todo-note">(if you want somewhere nicer)</span></li>
+              </ul>
+              <p class="list-label">Birkdale</p>
+              <ul class="todo-list">
+                <li>Bar Taco <span class="todo-note">(our favorite!)</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="todo-honorable"><span class="list-label">Honorable mention</span>Cook Out, the best fast food place ever!</p>
+        </div>
+
+        <!-- ---- See & Do ---- -->
+        <div class="card tab-panel" id="panel-do" role="tabpanel" aria-labelledby="tab-do">
+          <div class="todo-groups">
+            <div class="todo-group">
+              <p class="list-label">On the lake</p>
+              <ul class="todo-list">
+                <li>Rent a boat, jet ski, or paddle board</li>
+                <li>Lake Norman State Park</li>
+              </ul>
+              <p class="list-label">Mooresville</p>
+              <ul class="todo-list">
+                <li>Penske Racing <span class="todo-note">(Mooresville is "Race City USA"!)</span></li>
+                <li>Carrigan Farms Quarry</li>
+              </ul>
+            </div>
+            <div class="todo-group">
+              <p class="list-label">Davidson</p>
+              <ul class="todo-list">
+                <li>Explore the Hallmark-movie town of Davidson</li>
+                <li>Saturday morning Farmers Market</li>
+              </ul>
+              <p class="list-label">Birkdale</p>
+              <ul class="todo-list">
+                <li>Walk around Birkdale's outdoor shopping center</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- Golf ---- -->
+        <div class="card tab-panel" id="panel-golf" role="tabpanel" aria-labelledby="tab-golf">
+          <p class="todo-intro">Trump National isn't open to guests, but if you're hoping to get a round in, these public courses are nearby:</p>
+          <ul class="todo-list">
+            <li>Mooresville Golf Course <span class="todo-note">(with On the Nines Bistro)</span></li>
+            <li>Birkdale Golf Club</li>
+            <li>Skybrook Golf Club</li>
+            <li>The 500 Club</li>
+          </ul>
+        </div>
+
       </div>
     </section>
 

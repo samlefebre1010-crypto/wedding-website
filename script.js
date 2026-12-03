@@ -46,8 +46,10 @@ for (let i = 0; i < 2; i++) {
   });
 }
 
-// About 5 seconds per photo, so adding photos doesn't speed it up
-carouselTrack.style.setProperty("--carousel-duration", carouselItems.length * 5 + "s");
+// Seconds each photo takes to slide past. Lower = faster, higher = slower.
+// (Set per photo so adding photos doesn't speed the loop up.)
+const SECONDS_PER_PHOTO = 10;
+carouselTrack.style.setProperty("--carousel-duration", carouselItems.length * SECONDS_PER_PHOTO + "s");
 
 
 // ---------- RSVP: show "coming soon" or the form ----------

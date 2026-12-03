@@ -265,27 +265,23 @@ img {
 }
 
 /* ---------- 1. Hero ---------- */
+/* The photo loop fills the whole first screen; the text sits on top */
 .hero {
-  /* Watercolor of the venue (text cropped off). The tint keeps the text readable. */
-  --hero-image: url("images/hero.webp");
-  /* Banner + photo carousel together fill the first screen
-     (276px = carousel height + its padding) */
-  --carousel-space: 276px;
-  min-height: max(420px, calc(100vh - var(--header-height) - var(--carousel-space)));
-  min-height: max(420px, calc(100svh - var(--header-height) - var(--carousel-space)));
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   padding: 3rem 1.25rem;
-  color: var(--color-text);
-  /* Soft ivory wash, strongest in the middle behind the text, so the
-     watercolor shows around the edges and the dark text stays readable */
-  background:
-    radial-gradient(ellipse at center, rgba(250, 247, 242, 0.55) 0%, rgba(250, 247, 242, 0.3) 50%, rgba(250, 247, 242, 0) 100%),
-    var(--hero-image, linear-gradient(135deg, #e9eee6, #dfe7dc));
-  background-size: cover;
-  background-position: center;
+  color: var(--color-white);
+  background: #2f3330; /* shows for a moment while the photos load */
+}
+
+.hero-inner {
+  position: relative; /* sits above the photos */
 }
 
 .hero-names {
@@ -294,15 +290,15 @@ img {
   font-weight: 400;
   line-height: 1.3;
   margin-bottom: 1.25rem;
-  text-shadow: 0 0 12px rgba(250, 247, 242, 1), 0 0 24px rgba(250, 247, 242, 0.8);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
 }
 
-/* soft ivory glow behind the smaller text so it reads over the painting */
+/* soft shadow behind the smaller text so it reads over the photos */
 .hero .eyebrow,
 .hero-date,
 .hero-location {
   font-weight: 400;
-  text-shadow: 0 0 8px rgba(250, 247, 242, 1), 0 0 16px rgba(250, 247, 242, 0.9);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
 }
 
 .hero-names .amp {
@@ -322,48 +318,48 @@ img {
 }
 
 .hero .button {
-  background: rgba(250, 247, 242, 0.6);
-  color: var(--color-text);
-  border-color: var(--color-text);
+  background: rgba(0, 0, 0, 0.15);
+  border-color: var(--color-white);
 }
 
 .hero .button:hover {
-  background: var(--color-text);
-  color: var(--color-white);
+  background: var(--color-white);
+  color: var(--color-text);
 }
 
-/* ---------- Photo carousel (merry-go-round) ---------- */
+/* ---------- Photo loop behind the hero (merry-go-round) ---------- */
 .carousel {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  padding: 0.5rem 0;
+}
+
+/* dark tint over the photos so the white text stays readable */
+.carousel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(20, 22, 20, 0.35), rgba(20, 22, 20, 0.5));
 }
 
 /* The track holds the photos three times; sliding it left by exactly
    one third lands on the next copy, so the loop never shows a seam. */
 .carousel-track {
   display: flex;
+  height: 100%;
   width: max-content;
   animation: carousel-scroll var(--carousel-duration, 40s) linear infinite;
 }
 
-/* Pause when someone hovers (desktop) to look at a photo */
-.carousel:hover .carousel-track {
-  animation-play-state: paused;
-}
-
 .carousel-track > * {
   flex: none;
-  height: 260px;
-  margin-right: 0.5rem; /* margin, not gap, so both halves are exactly equal */
+  height: 100%;
+  margin-right: 4px; /* thin line between photos; margin keeps the copies equal */
 }
 
 .carousel-track img {
   width: auto;
   object-fit: cover;
-}
-
-.carousel-track .photo-placeholder {
-  width: 208px;
 }
 
 @keyframes carousel-scroll {
@@ -372,28 +368,12 @@ img {
   }
 }
 
-/* People who've asked their phone/computer to reduce motion get a
-   strip they can swipe instead of an auto-moving one */
+/* People who've asked their phone/computer to reduce motion see the
+   photos standing still instead of moving */
 @media (prefers-reduced-motion: reduce) {
-  .carousel {
-    overflow-x: auto;
-  }
-
   .carousel-track {
     animation: none;
   }
-}
-
-.photo-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-bg-alt);
-  border: 1px dashed var(--color-line);
-  color: var(--color-muted);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
 }
 
 /* ---------- Our story ---------- */
@@ -555,10 +535,6 @@ img {
     font-size: 3rem;
   }
 
-  .hero {
-    --carousel-space: 396px;
-  }
-
   .hero-names {
     font-size: 8rem;
   }
@@ -567,13 +543,6 @@ img {
     font-size: 2rem;
   }
 
-  .carousel-track > * {
-    height: 380px;
-  }
-
-  .carousel-track .photo-placeholder {
-    width: 304px;
-  }
 
   .cards {
     grid-template-columns: repeat(3, 1fr);

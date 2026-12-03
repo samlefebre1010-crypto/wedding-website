@@ -37,31 +37,30 @@
   <main id="top">
 
     <!-- ============ HERO ============ -->
-    <!-- Background image: images/hero.webp, set by --hero-image in styles.css. -->
+    <!-- The photos slide past in a continuous loop (merry-go-round) behind
+         the text. List each photo once; script.js makes the copies that keep
+         the loop seamless. To add one: compress it to WebP (~1200px tall),
+         save it in images/, and add a line like the ones below
+         (width/height = the file's size). -->
     <section class="hero">
+      <div class="carousel" aria-label="Photos of Lillian and Sam">
+        <div class="carousel-track">
+          <img src="images/photo-1.webp" width="749" height="1200" alt="Sam lifting Lillian on a garden path lined with pink flowers">
+          <img src="images/photo-2.webp" width="820" height="1200" alt="Lillian and Sam kissing on a garden path under the trees">
+          <img src="images/photo-3.webp" width="788" height="1200" alt="Lillian and Sam smiling in front of a large dark bay window">
+          <img src="images/photo-4.webp" width="800" height="1200" alt="Lillian sitting in Sam's arms on stone steps">
+          <img src="images/photo-5.webp" width="800" height="1200" alt="Sam leading Lillian up the garden steps by the hand">
+          <img src="images/photo-6.webp" width="800" height="1200" alt="Lillian and Sam walking arm in arm between two reflecting pools">
+          <img src="images/photo-7.webp" width="800" height="1200" alt="Sam carrying Lillian in front of tall pink flowers">
+        </div>
+      </div>
+
       <div class="hero-inner">
         <p class="eyebrow">Lillian &amp; Sam</p>
         <h1 class="hero-names">Let's LeFebre!</h1>
         <p class="hero-date">September 26, 2027</p>
         <p class="hero-location">Lake Norman, North Carolina</p>
         <a href="#weekend" class="button">Wedding Details</a>
-      </div>
-    </section>
-
-    <!-- ============ PHOTO CAROUSEL (merry-go-round) ============ -->
-    <!-- Photos slide past in a continuous loop. List each photo once;
-         script.js makes the copies that keep the loop seamless.
-         To add one: compress it to WebP (~800px tall), save it in images/,
-         and add a line like the ones below (width/height = the file's size). -->
-    <section class="carousel" aria-label="Photos of Lillian and Sam">
-      <div class="carousel-track">
-        <img src="images/photo-1.webp" width="499" height="800" alt="Sam lifting Lillian on a garden path lined with pink flowers">
-        <img src="images/photo-2.webp" width="547" height="800" alt="Lillian and Sam kissing on a garden path under the trees">
-        <img src="images/photo-3.webp" width="526" height="800" alt="Lillian and Sam smiling in front of a large dark bay window">
-        <img src="images/photo-4.webp" width="533" height="800" alt="Lillian sitting in Sam's arms on stone steps">
-        <img src="images/photo-5.webp" width="533" height="800" alt="Sam leading Lillian up the garden steps by the hand">
-        <img src="images/photo-6.webp" width="533" height="800" alt="Lillian and Sam walking arm in arm between two reflecting pools">
-        <img src="images/photo-7.webp" width="533" height="800" alt="Sam carrying Lillian in front of tall pink flowers">
       </div>
     </section>
 

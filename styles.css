@@ -495,9 +495,12 @@ img {
   padding: 0.3rem 0;
 }
 
+/* small grey note on its own line under a recommendation */
 .todo-note {
+  display: block;
   color: var(--color-muted);
-  font-size: 0.9em;
+  font-size: 0.85em;
+  line-height: 1.4;
 }
 
 /* small uppercase label, e.g. "To do", "To eat", "Honorable mention" */

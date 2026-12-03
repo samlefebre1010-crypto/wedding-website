@@ -6,13 +6,15 @@
 
 /* ---------- Theme: change colors and fonts here ---------- */
 :root {
-  --color-bg: #faf7f2;          /* warm ivory page background */
-  --color-bg-alt: #f1ece3;      /* slightly darker band for alternating sections */
-  --color-text: #000000;        /* black body text */
-  --color-muted: #7a766d;       /* secondary text */
-  --color-accent: #6b7f6a;      /* sage green: buttons, links, details */
-  --color-accent-dark: #556654;
-  --color-line: #ddd5c8;        /* borders and dividers */
+  /* Wedding colors: black + pistachio green */
+  --color-bg: #fcfbf8;          /* soft off-white page background */
+  --color-bg-alt: #f0f4e8;      /* very light pistachio band for alternating sections */
+  --color-text: #000000;        /* black text */
+  --color-muted: #666666;       /* secondary text */
+  --color-pistachio: #b9cb9a;   /* pistachio: fills, lines, selected tab (always black text on it) */
+  --color-pistachio-soft: rgba(185, 203, 154, 0.25); /* hover tint */
+  --color-accent: #56713a;      /* deeper pistachio for small green text (readable on light backgrounds) */
+  --color-line: #dbe3cd;        /* borders and dividers, pistachio-tinted */
   --color-white: #ffffff;
 
   --font-heading: "Cormorant Garamond", Georgia, serif;
@@ -63,6 +65,13 @@ p {
 }
 
 a {
+  color: var(--color-text);
+  text-decoration-color: var(--color-pistachio);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
   color: var(--color-accent);
 }
 
@@ -113,9 +122,9 @@ img {
 .section-title::after {
   content: "";
   display: block;
-  width: 48px;
-  height: 1px;
-  background: var(--color-accent);
+  width: 56px;
+  height: 2px;
+  background: var(--color-pistachio);
   margin: 1rem auto 0;
 }
 
@@ -142,30 +151,33 @@ img {
 .button {
   display: inline-block;
   padding: 0.85rem 2rem;
-  background: var(--color-accent);
+  background: var(--color-text);
   color: var(--color-white);
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   font-size: 0.8rem;
   font-weight: 400;
-  border: 1px solid var(--color-accent);
-  transition: background 0.2s, color 0.2s;
+  border: 1px solid var(--color-text);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
+/* black button turns pistachio (with black text) on hover */
 .button:hover {
-  background: var(--color-accent-dark);
-  border-color: var(--color-accent-dark);
+  background: var(--color-pistachio);
+  border-color: var(--color-pistachio);
+  color: var(--color-text);
 }
 
 .button-outline {
   background: transparent;
-  color: var(--color-accent);
+  color: var(--color-text);
 }
 
 .button-outline:hover {
-  background: var(--color-accent);
-  color: var(--color-white);
+  background: var(--color-pistachio);
+  border-color: var(--color-pistachio);
+  color: var(--color-text);
 }
 
 .button-row {
@@ -185,8 +197,8 @@ img {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(250, 247, 242, 0.95);
-  border-bottom: 1px solid var(--color-line);
+  background: rgba(252, 251, 248, 0.95);
+  border-bottom: 2px solid var(--color-pistachio);
 }
 
 .nav {
@@ -323,7 +335,8 @@ img {
 }
 
 .hero .button:hover {
-  background: var(--color-white);
+  background: var(--color-pistachio);
+  border-color: var(--color-pistachio);
   color: var(--color-text);
 }
 
@@ -446,7 +459,7 @@ img {
   margin: 0 auto;
   padding: 2rem 1.5rem;
   text-align: center;
-  border: 1px solid var(--color-line);
+  border: 2px solid var(--color-text); /* black border */
   background: var(--color-bg);
 }
 
@@ -513,20 +526,22 @@ img {
   text-transform: uppercase;
   letter-spacing: 0.12em;
   padding: 0.75rem 1rem;
-  border: 1px solid var(--color-accent);
+  border: 1px solid var(--color-text);
   background: transparent;
-  color: var(--color-accent);
+  color: var(--color-text);
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
 }
 
 .tab:hover {
-  background: rgba(107, 127, 106, 0.1);
+  background: var(--color-pistachio-soft);
 }
 
+/* selected tab: pistachio with black text */
 .tab[aria-selected="true"] {
-  background: var(--color-accent);
-  color: var(--color-white);
+  background: var(--color-pistachio);
+  border-color: var(--color-pistachio);
+  color: var(--color-text);
 }
 
 .tab-panel {

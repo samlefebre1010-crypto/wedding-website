@@ -371,7 +371,6 @@ img {
 .carousel-track > * {
   flex: none;
   height: 100%;
-  margin-right: 4px; /* thin line between photos; margin keeps the copies equal */
 }
 
 .carousel-track img {

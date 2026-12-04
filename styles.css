@@ -398,9 +398,18 @@ img {
   text-align: center;
 }
 
-.signoff span {
+/* "The" in script, then the custom "LeFebres" lettering on the same line */
+.signoff-the {
   font-family: var(--font-script);
-  font-size: 2.25rem;
+  font-size: 3.25rem;
+  margin-right: 0.35rem;
+}
+
+.signoff img {
+  display: inline-block;
+  width: 160px;
+  height: auto;
+  vertical-align: -27px; /* lines the lettering up with "The" */
 }
 
 /* ---------- Venue block ---------- */
